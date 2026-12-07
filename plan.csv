@@ -1,0 +1,26 @@
+section,deck,pack,level,keywords,terms,kind,main_card_id
+SQL Foundations,Relational Databases & Tables,Relational databases organize data into tables of rows and columns.,1,Relational database|SQL table,Relational database|SQL table,teach,1
+SQL Foundations,Relational Databases & Tables,Primary Keys identify rows uniquely while Foreign Keys link tables.,1,Primary Key|Foreign Key,Primary Key|Foreign Key,teach,7
+SQL Foundations,Querying with SELECT,SELECT picks columns and FROM names the table to read.,1,SELECT clause|FROM clause,SELECT clause|FROM clause,teach,13
+SQL Foundations,Querying with SELECT,DISTINCT removes duplicates and AS renames columns in output.,1,DISTINCT|AS alias,DISTINCT|AS alias,teach,19
+SQL Foundations,Querying with SELECT,ORDER BY sorts result rows and LIMIT caps how many return.,1,ORDER BY|LIMIT clause,ORDER BY|LIMIT clause,teach,25
+SQL Foundations,Filtering Rows with WHERE,WHERE filters individual rows using AND and OR operators.,1,WHERE clause|AND operator|OR operator,WHERE clause|AND operator|OR operator,teach,31
+SQL Foundations,Filtering Rows with WHERE,IN and BETWEEN match lists and inclusive ranges cleanly.,1,IN operator|BETWEEN operator|LIKE operator,IN operator|BETWEEN operator|LIKE operator,teach,39
+SQL Foundations,Filtering Rows with WHERE,IS NULL checks missing values and COALESCE() supplies fallbacks.,1,IS NULL|COALESCE(),IS NULL|COALESCE(),teach,47
+Aggregations & Grouping,Aggregate Functions,COUNT() and SUM() tally rows and total numeric columns.,2,COUNT()|SUM(),COUNT()|SUM(),teach,53
+Aggregations & Grouping,Aggregate Functions,AVG() computes the mean while MIN() and MAX() find extremes.,2,AVG()|MIN()|MAX(),AVG()|MIN()|MAX(),teach,59
+Aggregations & Grouping,Grouping & Execution Order,GROUP BY collapses matching rows and HAVING filters groups.,2,GROUP BY|HAVING clause,GROUP BY|HAVING clause,teach,67
+Aggregations & Grouping,Grouping & Execution Order,SQL evaluates FROM and WHERE before GROUP BY and SELECT.,2,Execution order,Execution order,teach,73
+Aggregations & Grouping,Grouping & Execution Order,Foundations and Grouping checkpoint: SELECT WHERE GROUP BY and aggregates.,2,WHERE clause|GROUP BY|HAVING clause|COUNT(),,review,77
+Combining Tables,Multi-Table JOINs,INNER JOIN keeps matching rows from both tables.,3,INNER JOIN|LEFT JOIN,INNER JOIN|LEFT JOIN,teach,82
+Combining Tables,Multi-Table JOINs,RIGHT JOIN and FULL OUTER JOIN preserve unmatched rows.,3,RIGHT JOIN|FULL OUTER JOIN|Anti-Join,RIGHT JOIN|FULL OUTER JOIN|Anti-Join,teach,88
+Combining Tables,Self-Joins & Set Operations,Self-Joins link a table to itself and UNION stacks queries.,3,Self-Join|UNION|UNION ALL,Self-Join|UNION|UNION ALL,teach,96
+Combining Tables,Self-Joins & Set Operations,CASE WHEN adds conditional if-then-else branching inside queries.,3,CASE WHEN,CASE WHEN,teach,104
+Subqueries & Window Functions,Subqueries & CTEs,Subqueries nest queries while CTEs name modular steps with WITH.,4,Subquery|CTE|Recursive CTE,Subquery|CTE|Recursive CTE,teach,109
+Subqueries & Window Functions,Subqueries & CTEs,Joins Subqueries and CTEs checkpoint.,4,INNER JOIN|LEFT JOIN|CTE|CASE WHEN,,review,117
+Subqueries & Window Functions,Window Functions: Ranking,Window functions compute across OVER() partitions without collapsing rows.,4,Window function|PARTITION BY,Window function|PARTITION BY,teach,121
+Subqueries & Window Functions,Window Functions: Ranking,ROW_NUMBER() RANK() and DENSE_RANK() rank rows with different tie rules.,4,ROW_NUMBER()|RANK()|DENSE_RANK(),ROW_NUMBER()|RANK()|DENSE_RANK(),teach,127
+Subqueries & Window Functions,Window Functions: Offsets & Totals,LAG() and LEAD() read previous or next rows without a self-join.,4,LAG()|LEAD(),LAG()|LEAD(),teach,135
+Modifying Data & Performance,Writing & Defining Data,INSERT INTO UPDATE and DELETE add modify and remove table rows.,5,INSERT INTO|UPDATE statement|DELETE statement|CREATE TABLE,INSERT INTO|UPDATE statement|DELETE statement|CREATE TABLE,teach,141
+Modifying Data & Performance,Indexes & Transactions,Indexes speed up lookups and Transactions keep writes atomic.,5,Database Index|Transaction,Database Index|Transaction,teach,151
+Modifying Data & Performance,Indexes & Transactions,Final SQL checkpoint: Window functions CTEs JOINs and Transactions.,5,ROW_NUMBER()|DENSE_RANK()|LAG()|Transaction,,review,157

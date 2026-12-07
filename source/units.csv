@@ -1,0 +1,13 @@
+id,title,description,min_level,section,image,section_image
+1,Relational Databases & Tables,"Tables, rows, columns, Primary Keys, and Foreign Keys.",1,SQL Foundations,unit1.png,
+2,Querying with SELECT,"SELECT, FROM, DISTINCT, AS aliases, ORDER BY, and LIMIT.",1,SQL Foundations,unit2.png,
+3,Filtering Rows with WHERE,"WHERE conditions, AND/OR/NOT, IN, BETWEEN, LIKE, and NULL handling.",1,SQL Foundations,unit3.png,
+4,Aggregate Functions,"Summarizing rows with COUNT(), SUM(), AVG(), MIN(), and MAX().",2,Aggregations & Grouping,unit4.png,
+5,Grouping & Execution Order,"GROUP BY, HAVING, and SQL logical query execution order.",2,Aggregations & Grouping,unit5.png,
+6,Multi-Table JOINs,"INNER JOIN, LEFT JOIN, RIGHT JOIN, FULL JOIN, and Anti-Joins.",3,Combining Tables,unit6.png,
+7,Self-Joins & Set Operations,"Self-Joins, UNION, UNION ALL, and conditional CASE WHEN expressions.",3,Combining Tables,unit7.png,
+8,Subqueries & CTEs,"Scalar/IN subqueries, WITH Common Table Expressions, and Recursive CTEs.",4,Subqueries & Window Functions,unit8.png,
+9,Window Functions: Ranking,"OVER(), PARTITION BY, ROW_NUMBER(), RANK(), and DENSE_RANK().",4,Subqueries & Window Functions,unit9.png,
+10,Window Functions: Offsets & Totals,"LAG(), LEAD(), and running totals with SUM() OVER.",4,Subqueries & Window Functions,unit10.png,
+11,Writing & Defining Data,"INSERT INTO, UPDATE, DELETE, and CREATE TABLE constraints.",5,Modifying Data & Performance,unit11.png,
+12,Indexes & Transactions,"Speeding up reads with Indexes and protecting writes with Transactions.",5,Modifying Data & Performance,unit12.png,

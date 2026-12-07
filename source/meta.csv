@@ -1,0 +1,2 @@
+slug,title,description,version,author,color,icon,image,min_app_version
+sql,SQL Fundamentals,"Master SQL from querying tables, filtering, aggregations, and JOINs to CTEs, window functions, schema design, and transactions.",0.1.0,Yaaddi,#2563EB,server-outline,cover.png,1.2.0
