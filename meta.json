@@ -4,7 +4,7 @@
   "description": "Master SQL from querying tables, filtering, aggregations, and JOINs to CTEs, window functions, schema design, and transactions. For spreadsheet analysis, see Microsoft Excel.",
   "image": "cover.png",
   "file": "sql.yaaddi",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "minAppVersion": "1.2.0",
   "tags": [
     "sql",
@@ -18,6 +18,11 @@
       "version": "0.1.0",
       "date": "2026-12-02",
       "notes": "First release: 12 decks, 201 cards, and 12 articles on SQL fundamentals."
+    },
+    {
+      "version": "0.1.1",
+      "date": "2026-12-25",
+      "notes": "Updated course cover picture."
     }
   ],
   "yaaddiFile": "sql.yaaddi"

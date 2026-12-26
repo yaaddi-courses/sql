@@ -11,3 +11,6 @@ __pycache__/
 *.pyc
 .idea/
 .vscode/
+
+# owner's private notes on this course, never published
+OWNER_NOTES.md
