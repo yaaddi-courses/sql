@@ -4,7 +4,7 @@
   "description": "Master SQL from querying tables, filtering, aggregations, and JOINs to CTEs, window functions, schema design, and transactions. For spreadsheet analysis, see Microsoft Excel.",
   "image": "cover.png",
   "file": "sql.yaaddi",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "minAppVersion": "1.2.0",
   "tags": [
     "sql",
@@ -23,6 +23,11 @@
       "version": "0.1.1",
       "date": "2026-12-25",
       "notes": "Updated course cover picture."
+    },
+    {
+      "version": "0.1.2",
+      "date": "2026-12-26",
+      "notes": "Removed answer hints and aligned code formatting across SQL clause options."
     }
   ],
   "yaaddiFile": "sql.yaaddi"

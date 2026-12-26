@@ -1,7 +1,7 @@
 id,unit_id,type,role,related_main_id,prompt,options,correct_index,image,audio,explanation
 1,1,multiple_choice,main,,What stores structured rows and columns in SQL?,SQL table|Text file|Array|JSON,0,,,"A Relational database stores rows and columns in an SQL table, not a Text file, Array, or JSON document."
 2,1,true_false,preview,1,A Relational database keeps each SQL table organized.,,true,,,"Yes, a Relational database organizes data into SQL tables of rows and columns."
-3,1,select_blank,exercise,1,Each horizontal entry in a table is a ___.,row|column|file|index,0,,,Every horizontal record in an SQL table is a row; vertical fields are columns.
+3,1,select_blank,exercise,1,Each horizontal entry in a table is a ___.,row|column|file|field,0,,,Every horizontal record in an SQL table is a row; vertical fields are columns.
 4,1,multiple_choice,exercise,1,What does each vertical column in a table hold?,One attribute|Many tables|Whole database|SQL query,0,,,"Each column holds one attribute (like email), not Many tables, the Whole database, or an SQL query."
 5,1,match_pairs,exercise,1,Match each database concept to its meaning.,Relational database↔Linked tables|SQL table↔Rows and columns|Row↔Single record|Column↔Single attribute,,,,Relational databases organize rows and columns inside linked SQL tables.
 6,1,categorize,exercise,1,Sort into SQL table parts or containers.,Holds many tables↔Relational database|Named grid↔SQL table|Single record↔Row|Single field↔Column,,,,Tables live inside a Relational database and consist of rows and columns.
@@ -73,7 +73,7 @@ id,unit_id,type,role,related_main_id,prompt,options,correct_index,image,audio,ex
 72,5,multiple_choice,exercise,67,"Groups: `NY(3)`, `CA(1)`. `HAVING COUNT(*) >= 2` keeps:",NY only|CA only|Both|Neither,0,,,"Only NY has `3 >= 2` rows (`NY only`), not `CA only`, `Both`, or `Neither`."
 73,5,multiple_choice,main,,Which clause executes BEFORE WHERE in SQL?,SELECT clause|FROM clause|GROUP BY|ORDER BY,1,,,"Execution order starts at FROM, then WHERE, GROUP BY, HAVING, SELECT, ORDER BY, LIMIT."
 74,5,true_false,preview,73,"SQL runs FROM and WHERE before GROUP BY, SELECT.",,true,,,"Yes, SQL's logical Execution order runs FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY, LIMIT."
-75,5,multiple_choice,exercise,73,Why can't WHERE use a SELECT column alias?,Before SELECT|Syntax banned|Too slow|NULL error,0,,,"WHERE runs Before SELECT in Execution order, so aliases don't exist yet—not Syntax banned, Too slow, or NULL error."
+75,5,multiple_choice,exercise,73,Why can't WHERE use a column alias?,Before SELECT|Syntax banned|Too slow|NULL error,0,,,"WHERE runs Before SELECT in Execution order, so aliases don't exist yet—not Syntax banned, Too slow, or NULL error."
 76,5,order,exercise,73,Order SQL Execution order from first to last.,FROM|WHERE|GROUP BY|SELECT|ORDER BY,,,,"SQL reads tables (FROM), filters rows (WHERE), groups, projects (SELECT), then sorts."
 77,5,multiple_choice,main,,Filter active users then keep cities with >=10:,"WHERE, HAVING|HAVING, WHERE|LIMIT, WHERE|ORDER, IN",0,,,"Use `WHERE, HAVING` (rows then groups), not `HAVING, WHERE`, `LIMIT, WHERE`, or `ORDER, IN`."
 78,5,true_false,preview,77,"Checkpoint connects WHERE, GROUP BY, HAVING, and `COUNT()`.",,true,,,"Yes, combining WHERE (with AND operator, OR operator), GROUP BY, HAVING, and `COUNT()` summarizes any Relational database SQL table."
@@ -119,7 +119,7 @@ id,unit_id,type,role,related_main_id,prompt,options,correct_index,image,audio,ex
 118,8,true_false,preview,117,"Checkpoint: JOIN, CTE and CASE WHEN together.",,true,,,"Yes, real queries follow SQL Execution order and pair CTE blocks with `AVG()`, `MIN()`, `MAX()`, and CASE WHEN."
 119,8,match_pairs,exercise,117,Match each tool to its job.,INNER JOIN↔Keep matched pairs|LEFT JOIN↔Keep all left rows|CTE↔Name query step|CASE WHEN↔Branch row values,,,,"Combine CTEs, JOINs, and CASE WHEN for readable business logic."
 120,8,select_blank,exercise,117,`CASE WHEN amt>100 ___ 'High' ELSE 'Low' END`:,WHEN|THEN|ELSE|AS,1,,,"In CASE WHEN, `THEN` precedes the returned value (usable alongside RIGHT JOIN, FULL OUTER JOIN, or Anti-Join)."
-121,9,multiple_choice,main,,Which clause marks a calculation as a Window function?,GROUP BY|`OVER()`|HAVING clause|WHERE clause,1,,,"`OVER()` marks a Window function (with PARTITION BY), unlike GROUP BY (collapses), WHERE clause, or HAVING clause."
+121,9,multiple_choice,main,,Which clause marks a calculation as a Window function?,`GROUP BY`|`OVER()`|`HAVING`|`WHERE`,1,,,"`OVER()` marks a Window function (with PARTITION BY), unlike `GROUP BY` (collapses rows), `WHERE`, or `HAVING`."
 122,9,true_false,preview,121,Window functions compute across `OVER()` partitions without collapsing rows.,,true,,,"Yes, unlike GROUP BY, a Window function with `OVER()` and PARTITION BY keeps every row."
 123,9,select_blank,exercise,121,"Rows=(NY,10),(NY,20),(CA,5). `SUM(amt) OVER (___ city)` gives NY=30, CA=5:",GROUP BY|PARTITION BY|ORDER BY|WHERE,1,,,PARTITION BY splits rows into independent windows (`NY` and `CA`) without collapsing them.
 124,9,multiple_choice,exercise,121,"5 rows. `SELECT id, SUM(amt) OVER ()` returns rows:",1|2|5|0,2,,,"Unlike GROUP BY, a Window function keeps all `5` original rows intact."
