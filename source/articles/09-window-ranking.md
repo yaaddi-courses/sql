@@ -1,6 +1,6 @@
 # Window Functions and Ranking
 
-**Covers:** Window function, PARTITION BY, ROW_NUMBER(), RANK(), DENSE_RANK()
+**Covers:** Window function, OVER(), PARTITION BY, ROW_NUMBER(), RANK(), DENSE_RANK()
 
 `GROUP BY` collapses many rows into one summary row per group, which loses individual row details. Whenever you want to show **each row alongside** a group total, a running sum, or a rank within its category, you need a **Window function**.
 

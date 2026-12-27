@@ -1,5 +1,6 @@
 term,definition,link,introduced_by_card_id,article
 Relational database,A database that organizes information into structured tables connected by shared key values.,,1,01-relational-databases#relational-database
+SQL,"Structured Query Language, the standard language used to define, query, and modify data in relational databases. E.g. SELECT name FROM users.",,1,01-relational-databases#relational-database
 SQL table,"A named grid of rows and columns inside a database that stores records of one entity type, such as users.",,1,01-relational-databases#sql-table
 Primary Key,A column (or group of columns) that uniquely identifies every row in a table and cannot be empty. E.g. user_id = 101.,,7,01-relational-databases#primary-key
 NULL,The marker for a missing or unknown value. It is not zero or empty text. E.g. a user with no phone has phone = NULL.,,7,01-relational-databases#null
@@ -9,6 +10,8 @@ FROM clause,The SQL clause that specifies which table (or joined tables) to read
 DISTINCT,A keyword placed after SELECT that removes duplicate rows from the output. E.g. SELECT DISTINCT city FROM users.,,19,02-querying-with-select#distinct
 AS alias,A keyword that gives a temporary readable name to a column or table in a query. E.g. SELECT price * quantity AS total FROM items.,,19,02-querying-with-select#as-alias
 ORDER BY,The clause that sorts result rows ascending (ASC) or descending (DESC). E.g. SELECT name FROM users ORDER BY age DESC.,,25,02-querying-with-select#order-by
+ASC,"An ORDER BY modifier that sorts values in ascending order (smallest to largest, or A to Z). E.g. ORDER BY score ASC.",,25,02-querying-with-select#order-by
+DESC,"An ORDER BY modifier that sorts values in descending order (largest to smallest, or Z to A). E.g. ORDER BY score DESC.",,25,02-querying-with-select#order-by
 LIMIT clause,The clause that caps how many rows a query returns. E.g. SELECT * FROM orders ORDER BY id DESC LIMIT 5.,,25,02-querying-with-select#limit-clause
 WHERE clause,The clause that filters individual rows before any grouping happens. E.g. SELECT * FROM users WHERE country = 'CA'.,,31,03-filtering-rows-where#where-clause
 AND operator,A boolean operator requiring both conditions to be true for a row to pass. E.g. WHERE age >= 18 AND active = TRUE.,,31,03-filtering-rows-where#and-operator
@@ -37,8 +40,10 @@ UNION ALL,A set operator that stacks results from two queries vertically while k
 CASE WHEN,A conditional expression returning different values based on ordered tests. E.g. CASE WHEN score >= 60 THEN 'Pass' ELSE 'Fail' END.,,104,07-self-joins-and-set-ops#case-when
 Subquery,"A query nested inside another query's SELECT, FROM, or WHERE clause. E.g. WHERE dept_id IN (SELECT id FROM departments WHERE active = TRUE).",,109,08-subqueries-and-ctes#subquery
 CTE,A Common Table Expression defined using WITH that names a temporary result set for readability. E.g. WITH top_users AS (SELECT * FROM users) SELECT * FROM top_users.,,109,08-subqueries-and-ctes#cte
+CTEs,"Plural of CTE: multiple named Common Table Expressions defined with WITH to organize multi-step SQL queries. E.g. WITH a AS (...), b AS (...) SELECT * FROM b.",,109,08-subqueries-and-ctes#cte
 Recursive CTE,A CTE referencing itself via UNION ALL to walk hierarchies such as org charts or category trees. E.g. WITH RECURSIVE tree AS (...) SELECT * FROM tree.,,109,08-subqueries-and-ctes#recursive-cte
 Window function,A calculation across a window of related rows via OVER() that keeps every original row intact. E.g. SUM(amount) OVER ().,,121,09-window-ranking#window-function
+OVER(),The clause that defines the window of rows a window function calculates across without collapsing rows. E.g. SUM(amount) OVER (PARTITION BY city).,,121,09-window-ranking#window-function
 PARTITION BY,A clause inside OVER() that splits rows into independent groups for a window calculation. E.g. SUM(sales) OVER (PARTITION BY region).,,121,09-window-ranking#partition-by
 ROW_NUMBER(),"A window function assigning a unique sequential integer (1, 2, 3...) to each row in a partition. E.g. ROW_NUMBER() OVER (ORDER BY salary DESC).",,127,09-window-ranking#row-number
 RANK(),"A window function giving tied rows the same rank and leaving gaps after ties (1, 2, 2, 4). E.g. RANK() OVER (ORDER BY score DESC).",,127,09-window-ranking#rank
@@ -48,6 +53,9 @@ LEAD(),"A window function reading a value from a following row in the partition 
 INSERT INTO,The DML statement that adds one or more new rows into a table. E.g. INSERT INTO users (name) VALUES ('Ada').,,141,11-modifying-data-and-schema#insert-into
 UPDATE statement,The DML statement that modifies existing rows matching a WHERE filter. E.g. UPDATE users SET active = FALSE WHERE id = 5.,,141,11-modifying-data-and-schema#update-statement
 DELETE statement,The DML statement that removes rows matching a WHERE filter from a table. E.g. DELETE FROM logs WHERE id < 100.,,141,11-modifying-data-and-schema#delete-statement
+TRUNCATE,"A DDL command that removes all rows from a table at once without a WHERE filter, leaving the table structure intact. E.g. TRUNCATE TABLE logs.",,,11-modifying-data-and-schema#delete-statement
 CREATE TABLE,"The DDL statement that defines a new table's columns, data types, and constraints. E.g. CREATE TABLE items (id INT PRIMARY KEY, name TEXT NOT NULL).",,141,11-modifying-data-and-schema#create-table
 Database Index,A lookup data structure (commonly a B-tree) that speeds up WHERE and JOIN searches at the cost of extra write overhead. E.g. CREATE INDEX idx_email ON users(email).,,151,12-indexes-and-transactions#database-index
 Transaction,A group of SQL statements executed as one atomic unit that either all succeed (COMMIT) or all undo (ROLLBACK). E.g. BEGIN; UPDATE ...; COMMIT;,,151,12-indexes-and-transactions#transaction
+COMMIT,The transaction command that permanently saves all changes made since BEGIN. E.g. BEGIN; UPDATE accounts SET balance = balance - 10 WHERE id = 1; COMMIT;,,151,12-indexes-and-transactions#transaction
+ROLLBACK,The transaction command that undoes every uncommitted change made inside the current transaction. E.g. BEGIN; DELETE FROM items; ROLLBACK;,,151,12-indexes-and-transactions#transaction

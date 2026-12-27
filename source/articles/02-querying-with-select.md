@@ -1,6 +1,6 @@
 # Querying Data with SELECT
 
-**Covers:** SELECT clause, FROM clause, DISTINCT, AS alias, ORDER BY, LIMIT clause
+**Covers:** SELECT clause, FROM clause, DISTINCT, AS alias, ORDER BY, ASC, DESC, LIMIT clause
 
 Reading data is the most frequent operation in SQL. Even complex analytical reports start with the same six building blocks: choosing which columns to display, naming the source table, removing duplicates, renaming output fields, sorting rows, and capping how many rows come back.
 

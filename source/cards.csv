@@ -8,7 +8,7 @@ id,unit_id,type,role,related_main_id,prompt,options,correct_index,image,audio,ex
 7,1,multiple_choice,main,,Which key uniquely identifies every row in a table?,Foreign Key|Primary Key|SQL table|Column,1,,,A Primary Key uniquely identifies each row and forbids `NULL` (missing value). Foreign Keys link tables; SQL table and Column are structures.
 8,1,true_false,preview,7,Primary Key identifies rows; Foreign Key links tables.,,true,,,"Yes, Primary Keys are unique and never `NULL` (missing value), while Foreign Keys reference them."
 9,1,select_blank,exercise,7,A ___ in orders references users.id.,Primary Key|Foreign Key|SQL table|Row,1,,,A Foreign Key points to a Primary Key in another table to connect records.
-10,1,multiple_choice,exercise,7,Can a Primary Key contain NULL or duplicate values?,Yes|Never|Only NULL|Only duplicates,1,,,A Primary Key must be unique and non-NULL: Never `Only NULL` or `Only duplicates`.
+10,1,multiple_choice,exercise,7,Can a Primary Key contain NULL or duplicate values?,Yes|Never|Only NULL|Only duplicates,1,,,"A Primary Key must be unique and non-NULL, so the answer is Never (not Yes, Only NULL, or Only duplicates)."
 11,1,match_pairs,exercise,7,Match each key to its role.,Primary Key↔Unique row ID|Foreign Key↔Links two tables|SQL table↔Named data grid,,,,Primary Keys identify rows uniquely; Foreign Keys express relationships.
 12,1,multiple_choice,exercise,7,Can a Foreign Key repeat across multiple orders?,Yes|No|Only once|Only NULL,0,,,"One user can place many orders, so a Foreign Key repeats (`Yes`), not `No`, `Only once`, or `Only NULL`."
 13,2,multiple_choice,main,,Which clause picks which columns appear in output?,FROM clause|SELECT clause|Primary Key|SQL table,1,,,"The SELECT clause picks output columns; FROM clause picks the SQL table, while Primary Key identifies rows."
@@ -26,7 +26,7 @@ id,unit_id,type,role,related_main_id,prompt,options,correct_index,image,audio,ex
 25,2,multiple_choice,main,,Which clause sorts query results ascending or descending?,LIMIT clause|ORDER BY|DISTINCT|FROM clause,1,,,"ORDER BY sorts rows (ASC/DESC); LIMIT clause caps rows, DISTINCT deduplicates, and FROM clause picks the table."
 26,2,true_false,preview,25,ORDER BY sorts rows and LIMIT caps returned rows.,,true,,,"Yes, ORDER BY sorts ascending or descending, and LIMIT caps returned rows."
 27,2,select_blank,exercise,25,"Scores=(10,30,20). `ORDER BY score DESC ___ 1` gives 30:",AS|LIMIT|FROM|DISTINCT,1,,,"Sorting descending puts `30` first, and LIMIT `1` returns just that top row."
-28,2,multiple_choice,exercise,25,"Scores=(10,30,20). `ORDER BY score ASC` puts first:",30|20|10|NULL,2,,,"ASC sorts smallest to largest, putting `10` first (before `20`, `30`, and `NULL`)."
+28,2,multiple_choice,exercise,25,"Scores=(10,30,20). `ORDER BY score ASC` puts first:",30|20|10|NULL,2,,,"ASC sorts smallest to largest, putting `10` first (not `20`, `30`, or `NULL`)."
 29,2,select_blank,exercise,25,Keep 2 rows: `SELECT id FROM t LIMIT ___;`,1|2|3|5,1,,,Passing `2` to the LIMIT clause caps the output at `2` rows.
 30,2,match_pairs,exercise,25,Match each query clause to its effect.,ORDER BY↔Sort result rows|LIMIT clause↔Cap row count|DISTINCT↔Remove duplicates|AS alias↔Rename column,,,,"ORDER BY sorts, LIMIT caps rows, DISTINCT deduplicates, and AS renames."
 31,3,multiple_choice,main,,Which clause filters individual rows?,ORDER BY|WHERE clause|LIMIT clause|AS alias,1,,,"WHERE clause filters rows using the AND operator and OR operator; ORDER BY sorts, LIMIT clause caps, AS alias renames."
@@ -44,7 +44,7 @@ id,unit_id,type,role,related_main_id,prompt,options,correct_index,image,audio,ex
 43,3,select_blank,exercise,39,`WHERE email ___ '%@gmail.com'` matches Gmail addresses:,IN|BETWEEN|LIKE|IS,2,,,The LIKE operator uses `%` for any characters and `_` for one character.
 44,3,multiple_choice,exercise,39,"Prices=(5,10,25,60). `WHERE price BETWEEN 10 AND 50` keeps:","25 only|10, 25|5, 10|All four",1,,,"BETWEEN is inclusive, keeping `10, 25`—not `25 only`, `5, 10`, or `All four`."
 45,3,multiple_choice,exercise,39,`WHERE code LIKE 'A_1'` matches which unique input?,'A91'|'A991'|'AB'|'B91',0,,,"`_` matches one character, so `'A91'` fits `'A_1'`, unlike `'A991'` (too long), `'AB'`, or `'B91'`."
-46,3,multiple_choice,exercise,39,"Roles=('admin','user'). Which passes IN operator ('admin','mod')?","admin|user|admin, user|None",0,,,"IN matches `'admin'`, while `user`, `'admin, user'`, and `None` are not in `('admin','mod')`."
+46,3,multiple_choice,exercise,39,"Roles=('admin','user'). Which passes the IN operator check for ('admin','mod')?","admin|user|admin, user|None",0,,,"IN matches `'admin'`, while `user`, `'admin, user'`, and `None` are not in `('admin','mod')`."
 47,3,multiple_choice,main,,How do you test for missing values in SQL?,= NULL|IS NULL|== NULL|IN NULL,1,,,Always use IS NULL (never `= NULL`); `COALESCE()` returns the first non-NULL argument.
 48,3,true_false,preview,47,IS NULL checks missing values and `COALESCE()` supplies fallbacks.,,true,,,"Yes, SQL uses IS NULL instead of = NULL, and `COALESCE()` picks the first non-NULL."
 49,3,select_blank,exercise,47,`WHERE shipped_at ___ NULL` finds unshipped orders:,=|IS|IN|LIKE,1,,,IS NULL checks for missing values because comparing `= NULL` returns unknown.
@@ -88,7 +88,7 @@ id,unit_id,type,role,related_main_id,prompt,options,correct_index,image,audio,ex
 87,6,multiple_choice,exercise,82,"In LEFT JOIN, what fills missing right-table columns?",Zero|Blank string|NULL|Error,2,,,"Unmatched LEFT JOIN right-table columns become `NULL`, not Zero, Blank string, or an Error."
 88,6,multiple_choice,main,,Which pattern finds users with zero orders?,INNER JOIN|Anti-Join|RIGHT JOIN|ORDER BY,1,,,"Anti-Join finds unmatched left rows; INNER JOIN keeps matches, RIGHT JOIN keeps right rows, and ORDER BY sorts."
 89,6,true_false,preview,88,"RIGHT, FULL OUTER, and Anti-Join handle unmatched rows.",,true,,,"Yes, RIGHT/FULL keep unmatched rows, and Anti-Join finds left rows with zero matches."
-90,6,select_blank,exercise,88,Keep every row from BOTH tables using ___:,INNER JOIN|LEFT JOIN|RIGHT JOIN|FULL OUTER,3,,,FULL OUTER JOIN preserves unmatched rows from both left and right tables.
+90,6,select_blank,exercise,88,Keep every row from BOTH tables using ___:,INNER JOIN|LEFT JOIN|RIGHT JOIN|FULL OUTER JOIN,3,,,FULL OUTER JOIN preserves unmatched rows from both left and right tables.
 91,6,select_blank,exercise,88,Keep every row from the RIGHT table using ___:,LEFT JOIN|RIGHT JOIN|INNER JOIN|Anti-Join,1,,,RIGHT JOIN keeps all right-table rows and fills missing left fields with `NULL`.
 92,6,multiple_choice,exercise,88,"L=(1,2), R=(2,3). `L FULL OUTER JOIN R` returns keys:","2 only|1,2|2,3|1,2,3",3,,,"FULL OUTER JOIN keeps `1` (left-only), `2` (matched), and `3` (right-only)."
 93,6,multiple_choice,exercise,88,"L=(1,2), R=(2,3). Anti-Join (`R.id IS NULL`) returns:","1|2|3|1,3",0,,,"Only `1` has no match in `R`, so `R.id IS NULL` keeps `1`."
@@ -111,7 +111,7 @@ id,unit_id,type,role,related_main_id,prompt,options,correct_index,image,audio,ex
 110,8,true_false,preview,109,Subqueries nest; CTEs name steps; Recursive CTEs repeat.,,true,,,"Yes, a Subquery nests in `WHERE`/`FROM`/`SELECT`, a CTE uses `WITH`, and a Recursive CTE stacks steps with `UNION ALL`."
 111,8,select_blank,exercise,109,`WITH t AS (SELECT 1) SELECT * FROM ___`,t|1|WITH|AS,0,,,"After defining CTE `t`, the outer query selects from `t`."
 112,8,multiple_choice,exercise,109,Max=50. `WHERE price = (SELECT MAX(price) FROM p)` keeps:,All rows|Price 50|Under 50|Zero rows,1,,,"The Subquery returns `50`, keeping `Price 50`—not All rows, Under 50, or Zero rows."
-113,8,select_blank,exercise,109,Avg=20. `WHERE s>(SELECT ___ FROM t)` keeps >20:,AVG(s)|MIN(s)|`COUNT(*)`|SUM(s),0,,,The Subquery computes `AVG(s) = 20` for comparison.
+113,8,select_blank,exercise,109,Avg=20. `WHERE s>(SELECT ___ FROM t)` keeps >20:,`AVG(s)`|`MIN(s)`|`COUNT(*)`|`SUM(s)`,0,,,The Subquery computes `AVG(s) = 20` for comparison.
 114,8,multiple_choice,exercise,109,Which CTE traverses org charts or category trees?,Subquery|Recursive CTE|INNER JOIN|DISTINCT,1,,,"A Recursive CTE walks trees with `UNION ALL`, unlike a plain Subquery, INNER JOIN, or DISTINCT."
 115,8,select_blank,exercise,109,A Recursive CTE stacks its parts using ___:,INNER JOIN|UNION ALL|GROUP BY|HAVING,1,,,A Recursive CTE stacks a starting query and a repeating step with `UNION ALL`.
 116,8,match_pairs,exercise,109,Match each query structure to its trait.,Subquery↔Nested inside clauses|CTE↔Named WITH block|Recursive CTE↔References itself,,,,CTEs make multi-step logic readable; Recursive CTEs walk hierarchies.
@@ -119,7 +119,7 @@ id,unit_id,type,role,related_main_id,prompt,options,correct_index,image,audio,ex
 118,8,true_false,preview,117,"Checkpoint: JOIN, CTE and CASE WHEN together.",,true,,,"Yes, real queries follow SQL Execution order and pair CTE blocks with `AVG()`, `MIN()`, `MAX()`, and CASE WHEN."
 119,8,match_pairs,exercise,117,Match each tool to its job.,INNER JOIN↔Keep matched pairs|LEFT JOIN↔Keep all left rows|CTE↔Name query step|CASE WHEN↔Branch row values,,,,"Combine CTEs, JOINs, and CASE WHEN for readable business logic."
 120,8,select_blank,exercise,117,`CASE WHEN amt>100 ___ 'High' ELSE 'Low' END`:,WHEN|THEN|ELSE|AS,1,,,"In CASE WHEN, `THEN` precedes the returned value (usable alongside RIGHT JOIN, FULL OUTER JOIN, or Anti-Join)."
-121,9,multiple_choice,main,,Which clause marks a calculation as a Window function?,`GROUP BY`|`OVER()`|`HAVING`|`WHERE`,1,,,"`OVER()` marks a Window function (with PARTITION BY), unlike `GROUP BY` (collapses rows), `WHERE`, or `HAVING`."
+121,9,multiple_choice,main,,Which clause marks a calculation as a Window function?,`GROUP BY`|`OVER()`|`HAVING`|`WHERE`,1,,,"`OVER()` marks a Window function (with PARTITION BY), unlike `GROUP BY` (collapses rows), WHERE clause, or HAVING clause."
 122,9,true_false,preview,121,Window functions compute across `OVER()` partitions without collapsing rows.,,true,,,"Yes, unlike GROUP BY, a Window function with `OVER()` and PARTITION BY keeps every row."
 123,9,select_blank,exercise,121,"Rows=(NY,10),(NY,20),(CA,5). `SUM(amt) OVER (___ city)` gives NY=30, CA=5:",GROUP BY|PARTITION BY|ORDER BY|WHERE,1,,,PARTITION BY splits rows into independent windows (`NY` and `CA`) without collapsing them.
 124,9,multiple_choice,exercise,121,"5 rows. `SELECT id, SUM(amt) OVER ()` returns rows:",1|2|5|0,2,,,"Unlike GROUP BY, a Window function keeps all `5` original rows intact."
@@ -145,7 +145,7 @@ id,unit_id,type,role,related_main_id,prompt,options,correct_index,image,audio,ex
 144,11,code_fill,exercise,141,Set `active = FALSE` for `id = 5`.,___ users SET active = FALSE WHERE id = 5;|UPDATE,,,,An UPDATE statement always needs a WHERE clause unless updating every row.
 145,11,code_fill,exercise,141,Remove row `id = 9` from `logs`.,___ FROM logs WHERE id = 9;|DELETE,,,,A DELETE statement removes only rows matching its WHERE clause.
 146,11,code_fill,exercise,141,Insert `'Ada'` into `users(name)`.,___ users (name) VALUES ('Ada');|INSERT INTO,,,,"INSERT INTO names the target table, columns, and VALUES to add."
-147,11,multiple_choice,exercise,141,Running `DELETE FROM users;` with NO WHERE:,All rows|One row|Syntax error|No effect,0,,,"Omitting WHERE in `DELETE` removes `All rows`—not One row, a Syntax error, or No effect."
+147,11,multiple_choice,exercise,141,Running `DELETE FROM users;` with NO WHERE deletes:,All rows|One row|Syntax error|No effect,0,,,"Omitting WHERE in `DELETE` removes `All rows`—not One row, a Syntax error, or No effect."
 148,11,multiple_choice,exercise,141,`UPDATE items SET price=10 WHERE id=2;` changes:,All rows|id=2 only|Column name|Table name,1,,,"WHERE restricts `UPDATE` to `id=2 only`, not All rows, a Column name, or a Table name."
 149,11,multiple_choice,exercise,141,`CREATE TABLE u(name TEXT NOT NULL)` forbids:,NULL name|Text name|id=1|INSERT INTO,0,,,"`NOT NULL` forbids `NULL name`, while allowing Text name, `id=1`, and `INSERT INTO`."
 150,11,match_pairs,exercise,141,Match each SQL statement to its effect.,INSERT INTO↔Add new rows|UPDATE statement↔Modify existing rows|DELETE statement↔Remove rows|CREATE TABLE↔Define new schema,,,,"INSERT, UPDATE and DELETE change rows; CREATE TABLE defines a table's structure."
@@ -154,7 +154,7 @@ id,unit_id,type,role,related_main_id,prompt,options,correct_index,image,audio,ex
 153,12,select_blank,exercise,151,Undo every write inside a failed Transaction using ___:,COMMIT|ROLLBACK|INDEX|CREATE,1,,,ROLLBACK reverts all statements in the Transaction; COMMIT saves them permanently.
 154,12,multiple_choice,exercise,151,What is the trade-off of adding many Database Indexes?,Slower writes|Slower reads|Loses rows|Breaks keys,0,,,"Each Database Index causes `Slower writes` (every write updates it), not Slower reads, Loses rows, or Breaks keys."
 155,12,code_fill,exercise,151,Create index `idx_email` on `users(email)`.,CREATE ___ idx_email ON users(email);|INDEX,,,,"Indexing a column you filter often, like `email`, avoids reading the whole table."
-156,12,multiple_choice,exercise,151,"In a bank Transaction, step 2 fails. ROLLBACK:",Undoes step1|Keeps step1|Drops table|Half saved,0,,,"ROLLBACK `Undoes step1` atomically—it never Keeps step1, Drops table, or leaves data Half saved."
+156,12,multiple_choice,exercise,151,"In a bank Transaction, step 2 fails. ROLLBACK:",Undoes all|Keeps all|Drops table|Saves half,0,,,"ROLLBACK `Undoes step 1` atomically—it never Keeps step 1, Drops table, or leaves data Half saved."
 157,12,multiple_choice,main,,Find the 2nd highest salary even with ties?,`ROW_NUMBER()`|`DENSE_RANK()`|`LAG()`|UNION ALL,1,,,"`DENSE_RANK()` finds 2nd highest with ties; `ROW_NUMBER()` splits ties, `LAG()` reads prior rows, UNION ALL stacks."
 158,12,true_false,preview,157,"Final checkpoint: `ROW_NUMBER()`, `DENSE_RANK()`, `LAG()`, Transaction.",,true,,,"Yes, production SQL pairs a Window function (`PARTITION BY`, `LEAD()`) and CASE WHEN with a Database Index and Transaction."
 159,12,match_pairs,exercise,157,Match each advanced SQL feature to its use.,"ROW_NUMBER()↔Unique 1,2,3 rank|DENSE_RANK()↔No-gap tie rank|LAG()↔Compare prior row|Transaction↔All-or-nothing writes",,,,"These tools complement Subquery, Recursive CTE, INSERT INTO, UPDATE statement, and CREATE TABLE in production SQL."
@@ -164,7 +164,7 @@ id,unit_id,type,role,related_main_id,prompt,options,correct_index,image,audio,ex
 1002,1,multiple_choice,exam,,Which key links a child row to a parent?,Primary Key|Foreign Key|SQL table|Column,1,,,A Foreign Key links child rows to a parent Primary Key; SQL table holds rows and Column holds one attribute.
 1003,1,true_false,exam,,A Foreign Key value can repeat across child rows.,,true,,,"One parent row can link to many child rows (e.g. one user, many orders)."
 1004,2,multiple_choice,exam,,Which keyword removes duplicate rows from SELECT output?,AS alias|LIMIT clause|DISTINCT|ORDER BY,2,,,"DISTINCT removes duplicates; AS alias renames, LIMIT clause caps rows, and ORDER BY sorts."
-1005,2,multiple_choice,exam,,"Rows=(5,20,10). `ORDER BY val DESC LIMIT 1` returns:",5|10|20|NULL,2,,,"Descending sort puts `20` first (above `10`, `5`, `NULL`), and `LIMIT 1` returns `20`."
+1005,2,multiple_choice,exam,,"Rows=(5,20,10). `ORDER BY val DESC LIMIT 1` returns:",5|10|20|NULL,2,,,"Descending sort puts `20` first (not `10`, `5`, or `NULL`), and `LIMIT 1` returns `20`."
 1006,2,true_false,exam,,An AS alias permanently renames a table column.,,false,,,An AS alias only renames the column for that query's output.
 1007,3,multiple_choice,exam,,How do you check for missing values in WHERE?,= NULL|IS NULL|== NULL|LIKE NULL,1,,,Use `IS NULL` because `= NULL` never evaluates to true in SQL.
 1008,3,multiple_choice,exam,,"`SELECT COALESCE(NULL, NULL, 'N/A', 'Ada')` returns:",NULL|'N/A'|'Ada'|Error,1,,,"`COALESCE()` skips `NULL` and returns `'N/A'` first—not `NULL`, `'Ada'`, or `Error`."
@@ -175,10 +175,10 @@ id,unit_id,type,role,related_main_id,prompt,options,correct_index,image,audio,ex
 1013,4,true_false,exam,,`COUNT(*)` skips rows that contain NULL values.,,false,,,"`COUNT(*)` counts every row, even when columns contain `NULL`."
 1014,5,multiple_choice,exam,,Which clause filters summary groups after GROUP BY?,WHERE clause|HAVING clause|ORDER BY|FROM clause,1,,,"HAVING clause filters groups after GROUP BY; WHERE clause filters rows, FROM clause picks tables, ORDER BY sorts."
 1015,5,multiple_choice,exam,,"In SQL Execution order, which runs FIRST?",SELECT clause|WHERE clause|FROM clause|GROUP BY,2,,,"Execution order starts at FROM clause, before WHERE clause, GROUP BY, and SELECT clause."
-1016,5,multiple_choice,exam,,Why can't WHERE reference an alias defined in SELECT?,Before SELECT|Needs DISTINCT|JOIN only|Needs NULL,0,,,"WHERE runs Before SELECT, so aliases aren't in scope—not Needs DISTINCT, JOIN only, or Needs NULL."
+1016,5,multiple_choice,exam,,Why is a new column alias unavailable inside WHERE?,Before SELECT|Needs DISTINCT|JOIN only|Needs NULL,0,,,"WHERE runs Before SELECT, so aliases aren't in scope—not Needs DISTINCT, JOIN only, or Needs NULL."
 1017,5,true_false,exam,,WHERE filters individual rows before GROUP BY collapses them.,,true,,,WHERE runs before GROUP BY in SQL's logical execution order.
 1018,6,multiple_choice,exam,,Which join keeps left rows plus NULLs for misses?,INNER JOIN|LEFT JOIN|RIGHT JOIN|Anti-Join,1,,,"LEFT JOIN keeps all left rows with `NULL`s; INNER JOIN drops misses, RIGHT JOIN keeps right, Anti-Join keeps misses only."
-1019,6,multiple_choice,exam,,Which pattern finds left rows with zero right matches?,INNER JOIN|Anti-Join|FULL OUTER|RIGHT JOIN,1,,,"Anti-Join finds zero-match left rows; INNER JOIN keeps matches, RIGHT JOIN keeps right, FULL OUTER keeps both."
+1019,6,multiple_choice,exam,,Which pattern finds left rows with zero right matches?,INNER JOIN|Anti-Join|FULL OUTER JOIN|RIGHT JOIN,1,,,"Anti-Join finds zero-match left rows; INNER JOIN keeps matches, RIGHT JOIN keeps right, FULL OUTER JOIN keeps both."
 1020,6,multiple_choice,exam,,"L=(1,2), R=(2,3). `L INNER JOIN R` returns keys:","1,2|2,3|2 only|1,2,3",2,,,INNER JOIN keeps only keys present in both tables (`2`).
 1021,6,true_false,exam,,FULL OUTER JOIN keeps unmatched rows from both tables.,,true,,,FULL OUTER JOIN preserves all rows from left and right tables.
 1022,7,multiple_choice,exam,,Which operator stacks queries faster by keeping duplicates?,UNION|UNION ALL|INNER JOIN|Self-Join,1,,,"UNION ALL skips dedup sorting so it beats UNION; INNER JOIN and Self-Join combine columns, not stack rows."
@@ -194,7 +194,7 @@ id,unit_id,type,role,related_main_id,prompt,options,correct_index,image,audio,ex
 1032,10,multiple_choice,exam,,Which function reads the NEXT row in a partition?,`LAG()`|`LEAD()`|`RANK()`|`MIN()`,1,,,"`LEAD()` reads the next row; `LAG()` reads prior, `RANK()` ranks ties, and `MIN()` finds the smallest."
 1033,10,multiple_choice,exam,,"Sales=(10,30,50). `LAG(sales,1) OVER (ORDER BY id)` for 30:",10|30|50|NULL,0,,,"`LAG()` reads the row before `30`, giving `10`—not `30`, `50`, or `NULL`."
 1034,10,true_false,exam,,`SUM(amt) OVER (ORDER BY day)` computes a running total.,,true,,,Ordering inside `SUM() OVER (...)` accumulates values row by row.
-1035,11,multiple_choice,exam,,Which statement modifies existing rows in a table?,INSERT INTO|UPDATE statement|CREATE TABLE|SELECT clause,1,,,"UPDATE statement modifies rows; INSERT INTO adds rows, CREATE TABLE defines schemas, and SELECT clause reads."
+1035,11,multiple_choice,exam,,Which SQL command modifies existing rows in a table?,INSERT INTO|UPDATE statement|CREATE TABLE|SELECT clause,1,,,"UPDATE statement modifies rows; INSERT INTO adds rows, CREATE TABLE defines schemas, and SELECT clause reads."
 1036,11,multiple_choice,exam,,Running `UPDATE users SET active = FALSE;` without WHERE:,All rows|One row|Syntax error|No effect,0,,,"Without WHERE, `UPDATE` modifies `All rows`—not One row, a Syntax error, or No effect."
 1037,11,true_false,exam,,"CREATE TABLE defines columns, data types, and constraints.",,true,,,"CREATE TABLE sets up a new table's columns, data types and constraints."
 1038,12,multiple_choice,exam,,What is the main cost of many Database Indexes?,Slower writes|Slower reads|Data loss|Breaks joins,0,,,"More indexes cause `Slower writes` (not Slower reads, Data loss, or Breaks joins)."

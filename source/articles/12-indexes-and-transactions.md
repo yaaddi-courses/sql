@@ -1,6 +1,6 @@
 # Database Indexes and Transactions
 
-**Covers:** Database Index, Transaction
+**Covers:** Database Index, Transaction, COMMIT, ROLLBACK
 
 Writing correct SQL is half the job; production SQL also has to be **fast** at scale and **safe** when concurrent writes collide or crash mid-flight. Indexes solve read performance, while Transactions guarantee all-or-nothing data integrity.
 

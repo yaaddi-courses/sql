@@ -1,6 +1,6 @@
 # Modifying Data and Defining Tables
 
-**Covers:** INSERT INTO, UPDATE statement, DELETE statement, CREATE TABLE
+**Covers:** INSERT INTO, UPDATE statement, DELETE statement, TRUNCATE, CREATE TABLE
 
 So far we have focused on reading data with `SELECT`. Applications also need to create tables, insert new records, update existing values, and delete obsolete rows—safely, without accidentally wiping an entire production table.
 

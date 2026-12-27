@@ -1,6 +1,6 @@
 # Subqueries and Common Table Expressions (CTEs)
 
-**Covers:** Subquery, CTE, Recursive CTE
+**Covers:** Subquery, CTE, CTEs, Recursive CTE
 
 Complex business questions rarely fit in a single flat `SELECT`. You often need to compute an intermediate number (like the average order value), aggregate by user first, or walk a tree of parent-child categories. Subqueries and CTEs are SQL's tools for composing multi-step logic without creating temporary tables on disk.
 

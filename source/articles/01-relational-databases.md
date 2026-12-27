@@ -1,6 +1,6 @@
 # Relational Databases and Keys
 
-**Covers:** Relational database, SQL table, Primary Key, NULL, Foreign Key
+**Covers:** Relational database, SQL, SQL table, Primary Key, NULL, Foreign Key
 
 Most business software runs on structured records such as customers, orders and invoices. They must stay accurate even when thousands of users read and write at once. A relational database organizes them into tables and links the tables with keys. That idea is the foundation of every SQL query you will write.
 
