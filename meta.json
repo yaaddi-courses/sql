@@ -4,7 +4,7 @@
   "description": "Master SQL from querying tables, filtering, aggregations, and JOINs to CTEs, window functions, schema design, and transactions. For spreadsheet analysis, see Microsoft Excel.",
   "image": "cover.png",
   "file": "sql.yaaddi",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "minAppVersion": "1.2.0",
   "tags": [
     "sql",
@@ -33,6 +33,11 @@
       "version": "0.2.0",
       "date": "2026-12-27",
       "notes": "Clearer wording and formatting in cards and articles."
+    },
+    {
+      "version": "0.2.1",
+      "date": "2027-01-02",
+      "notes": "Clearer picture symbols on matching, sorting, ordering and listening questions."
     }
   ],
   "yaaddiFile": "sql.yaaddi"
